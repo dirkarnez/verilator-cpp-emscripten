@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# https://verilator.org/guide/latest/install.html
+
 # : "${REPO:=https://github.com/verilator/verilator}"
 # : "${REV:=master}"
 # : "${CXX:=g++}"
