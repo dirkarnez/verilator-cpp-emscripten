@@ -4,3 +4,4 @@
 *.vcd
 obj_*
 logs
+/obj_dir
