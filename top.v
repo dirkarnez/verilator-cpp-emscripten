@@ -6,9 +6,38 @@
 
 // See also https://verilator.org/guide/latest/examples.html"
 
+
 module top;
-  initial begin
-    $display("Hello World!");
-    $finish;
-  end
+    // 1. Declare signals to connect to the adder
+    reg  [7:0] a;
+    reg  [7:0] b;
+    wire [7:0] sum;
+    wire       cout;
+
+    // 2. Instantiate the adder (Device Under Test)
+    adder dut (
+        .a    (a),
+        .b    (b),
+        .sum  (sum),
+        .cout (cout)
+    );
+
+    // 3. Drive test inputs and display results
+    initial begin
+        $display("Hello World from top.v!");
+      
+        // Test Case 1
+        a = 8'd15;
+        b = 8'd27;
+        #10; // Wait 10 time units for combinational logic to settle
+        $display("%d + %d = %d (cout=%b)", a, b, sum, cout);
+
+        // Test Case 2 (Overflow)
+        a = 8'd200;
+        b = 8'd100;
+        #10;
+        $display("%d + %d = %d (cout=%b)", a, b, sum, cout);
+
+        $finish;
+    end
 endmodule
