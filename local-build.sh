@@ -8,8 +8,9 @@ export PATH="$PATH:$VERILATOR_ROOT/bin"
 
 # --binary will generate the driver code (eg. sim_main.cpp) automatically in cpp
 # but i keep the sim_main.cpp for emscripten-porting
+# verilator -Wall --no-timing --cc --top-module top adder.v top.v
 rm -rf ./obj_dir/ && \
-verilator -Wall --no-timing --cc --top-module top adder.v top.v
+verilator -Wall --no-timing --cc --top-module adder adder.v
 
 # source /opt/emsdk/emsdk_env.sh
 source /home/runner/work/_temp/1ce910aa-2fad-42c6-b674-1558805845fd/emsdk-main/emsdk_env.sh
@@ -33,17 +34,24 @@ source /home/runner/work/_temp/1ce910aa-2fad-42c6-b674-1558805845fd/emsdk-main/e
 #   -sALLOW_MEMORY_GROWTH=1 \
 #   -o sim_main.js
 
+cat << 'EOF' > lib_stubs.js
+mergeInto(LibraryManager.library, {
+  pthread_getaffinity_np: function() { return -1; },
+  pthread_setaffinity_np: function() { return -1; },
+  sched_getcpu: function() { return 0; }
+});
+EOF
+
 em++ -O3 -std=c++17 \
   -I$VERILATOR_ROOT/include \
   -I$VERILATOR_ROOT/include/vltstd \
   -I./obj_dir \
   sim_main.cpp \
   $VERILATOR_ROOT/include/verilated.cpp \
-  ./obj_dir/Vtop*.cpp \
-  -lembind \
+  $VERILATOR_ROOT/include/verilated_threads.cpp \
+  ./obj_dir/Vadder*.cpp \
+  --js-library lib_stubs.js \
   --no-entry \
-  -sMODULARIZE=1 \
-  -sEXPORT_NAME="createSimModule" \
   -sINITIAL_MEMORY=16MB \
   -sSTACK_SIZE=1MB \
   -sALLOW_MEMORY_GROWTH=1 \

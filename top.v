@@ -12,14 +12,14 @@ module top;
     reg  [7:0] a;
     reg  [7:0] b;
     wire [7:0] sum;
-    wire       cout;
+    wire       carry_out;
 
     // 2. Instantiate the adder (Device Under Test)
     adder dut (
         .a    (a),
         .b    (b),
         .sum  (sum),
-        .cout (cout)
+        .carry_out (carry_out)
     );
 
     // 3. Drive test inputs and display results
@@ -30,13 +30,13 @@ module top;
         a = 8'd15;
         b = 8'd27;
         #10; // Wait 10 time units for combinational logic to settle
-        $display("%d + %d = %d (cout=%b)", a, b, sum, cout);
+        $display("%d + %d = %d (carry_out=%b)", a, b, sum, carry_out);
 
         // Test Case 2 (Overflow)
         a = 8'd200;
         b = 8'd100;
         #10;
-        $display("%d + %d = %d (cout=%b)", a, b, sum, cout);
+        $display("%d + %d = %d (carry_out=%b)", a, b, sum, carry_out);
 
         $finish;
     end

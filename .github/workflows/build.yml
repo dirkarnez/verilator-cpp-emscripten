@@ -11,21 +11,22 @@ jobs:
     env:
       targetZip: verilator-cpp-${{ github.ref_name }}-emscripten.zip
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
     # The branch, tag or SHA to checkout. When checking out the repository that
     # triggered a workflow, this defaults to the reference or SHA for that event.
     # Otherwise, uses the default branch.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: 'main'
           path: 'committing'
+
 #  verilator/verilator:latest --cc --exe --build -j 0 top.v sim_main.cpp && \
-      - name: set permission and run
-        run: |
-          sudo chmod -R 777 . && \
-          ls && \
-          docker compose up --build && docker compose down
+      # - name: set permission and run
+      #   run: |
+      #     sudo chmod -R 777 . && \
+      #     ls && \
+      #     docker compose up --build && docker compose down
       # - name: Build
       #   run: |
       #     sudo chmod -R +x . && \

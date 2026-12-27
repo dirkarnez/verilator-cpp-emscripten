@@ -2,7 +2,7 @@ module adder (
     input  wire [7:0] a,
     input  wire [7:0] b,
     output wire [7:0] sum,
-    output wire       cout
+    output wire       carry_out
 );
-    assign {cout, sum} = a + b;
+    assign {carry_out, sum} = a + b;
 endmodule
