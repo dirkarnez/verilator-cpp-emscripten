@@ -1,6 +1,6 @@
 #!/bin/bash
     
-export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" # linux, double confirmed
+# export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" # linux, double confirmed
 
 export VERILATOR_ROOT="/opt/verilator/share/verilator"
 export PATH="$PATH:$VERILATOR_ROOT/bin"
