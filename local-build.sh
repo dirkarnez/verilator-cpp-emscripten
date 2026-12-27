@@ -13,7 +13,6 @@ rm -rf ./obj_dir/ && \
 verilator -Wall --no-timing --cc --top-module adder adder.v
 
 # source /opt/emsdk/emsdk_env.sh
-source /home/runner/work/_temp/1ce910aa-2fad-42c6-b674-1558805845fd/emsdk-main/emsdk_env.sh
 # emcc -O3 -std=c++14 \
 #     -lembind \
 #     -I$VERILATOR_ROOT/include \
