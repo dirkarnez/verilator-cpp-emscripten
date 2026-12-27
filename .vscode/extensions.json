@@ -1,6 +1,7 @@
 {
     "recommendations": [
         "mshr-h.veriloghdl",
-        "ms-vscode.makefile-tools"
+        "ms-vscode.makefile-tools",
+        "ritwickdey.liveserver"
     ]
 }
