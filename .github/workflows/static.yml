@@ -44,6 +44,7 @@ jobs:
       - uses: emscripten-core/setup-emsdk@v15
         
       - run: |
+          sudo chmod -R +x . && \
           ./local-build.sh
 
       - uses: EndBug/add-and-commit@v10 # You can change this to use a specific version.
